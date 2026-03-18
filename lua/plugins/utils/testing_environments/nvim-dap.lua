@@ -59,10 +59,10 @@ return {
 							vim.g.LAST_EXECUTED_FILE = "main"
 							return vim.g.LAST_EXECUTED_FILE
 						else
-							return nil
+							vim.notify("Compilation failed - check your C++ code", vim.log.levels.ERROR)
+							return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
 						end
 					else
-						-- local file = vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
 						local file = vim.api.nvim_buf_get_name(0)
 						if file_exists(vim.fn.fnamemodify(file, ":r")) then
 							vim.cmd("silent!!{ rm -f " .. vim.fn.fnamemodify(file, ":r") .. "; } >/dev/null 2>&1")
@@ -78,7 +78,8 @@ return {
 							vim.g.LAST_EXECUTED_FILE = vim.fn.fnamemodify(file, ":r")
 							return vim.g.LAST_EXECUTED_FILE
 						else
-							return nil
+							vim.notify("Compilation failed - check your C++ code", vim.log.levels.ERROR)
+							return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
 						end
 					end
 				end,

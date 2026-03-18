@@ -39,7 +39,7 @@ return {
 					"tombi",
 					"codebook",
 					"clangd",
-					"arduino-language-server",
+					"arduino_language_server",
 				},
 			})
 		end,
