@@ -73,6 +73,7 @@ return {
 				-- Optional: Skip auto-configuration of specific dependencies
 				-- skip_molten = false,
 				-- skip_jupytext = false,
+				skip_jupytext = true,
 				-- skip_image = false,
 				-- skip_keymaps = false,
 				notifications = {
