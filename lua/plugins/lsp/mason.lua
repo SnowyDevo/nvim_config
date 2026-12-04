@@ -67,6 +67,7 @@ return {
 					"fortitude",
 					"eslint_d",
 					"ruff",
+					"debugpy",
 				},
 			})
 		end,
